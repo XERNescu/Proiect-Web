@@ -1,7 +1,10 @@
-// eslint-disable-next-line no-undef
+/* eslint-disable no-undef */
 const express = require('express');
 const app = express();
-// eslint-disable-next-line no-undef
+
+const cors = require('cors');
+app.use(cors());
+
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost:27017/dashboard')
   .then(function () {
@@ -11,7 +14,7 @@ mongoose.connect('mongodb://localhost:27017/dashboard')
     console.error('Eroare conectare MongoDB:', err);
   });
 const PORT = 3000;
-// eslint-disable-next-line no-undef
+
 const Project = require('./models/Project');
 app.use(express.json());
 
