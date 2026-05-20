@@ -31,6 +31,16 @@ app.get('/api/projects', async function (req, res) {
   }
 });
 
+app.get('/api/stats', async function (req, res) {
+  try {
+    const total = await Project.countDocuments();
+    const done = await Project.countDocuments({ done: true });
+    res.json({ total: total, done: done, inProgress: total - done });
+  } catch (err) {
+    res.status(500).json({ error: 'Eroare server: ' + err });
+  }
+});
+
 // app.get('/api/projects/:id', function(req, res) {
 //   const project = projects.find(p => p.id === parseInt(req.params.id));
 //   if (!project) {
@@ -70,6 +80,20 @@ app.delete('/api/projects/:id', async function (req, res) {
     res.json({ message: 'Șters cu succes', project: deleted });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/projects/:id', async function (req, res) {
+  try {
+    const updated = await Project.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    if (!updated) return res.status(404).json({ error: 'Not found' });
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
   }
 });
 

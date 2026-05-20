@@ -5,6 +5,7 @@ import Contact from './pages/Contact';
 import Navbar from './Navbar.jsx';
 import About from './pages/About';
 import NotFound from './pages/NotFound';
+import  './App.css';
 
 function App() {
   return (
